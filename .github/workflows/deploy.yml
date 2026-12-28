@@ -25,12 +25,10 @@ jobs:
           mkdir -p _src
           unzip -q Mohandesyar-v34-Full-Source.zip -d _src
 
-      - name: Patch local-only test path
-        working-directory: _src/Mohandesyar-v29-Full-Source
+      - name: Create dummy local fixture
         run: |
-          f=src/lib/metre/migrate.realdata.test.ts
-          sed -i "s|^import realFileJson from '[/mnt/data/bazargan-backup.json';|const](https://gapgpt.ir/api/v1/code_interpreter/v2.rTiNTdEzgV9r-5R89Serwu8PuIX_V0BqwJizqyKGvRgvgm1r/d1d42471-550b-4bb5-9853-8adfd952a746/.eJwNzMEOgiAAANB_4dIlnBok1K2ttWprzZzr5kAQzUJF0GX17_kB732A66UBGzCEnkmqSyL2k0qpgTgm9CbN6MjVHe9Z6u-68VRN3ft8GGI1qFdgwBLkJbOZbWqp50IEAoUoCiDGPoeIcwwpwStImCgExSGL0Ho2RfWUWctsORPOJmYU05CzvHat9-gbvdh-80b3Fvz-ou4y8Q:1xi7Ks:H3hDubU98j4vd4qft1bQqTeSXiarGdhTaymRdRLKi1k/bazargan-backup.json%27%3B%7Cconst) realFileJson: unknown = null;|" "$f"
-          sed -i "s|const realFile = realFileJson as { data?: TableData };|const realFile = {} as { data?: TableData };|" "$f"
+          sudo mkdir -p /mnt/data
+          printf '{"data":{"boqItems":[]}}' | sudo tee [/mnt/data/bazargan-backup.json](https://gapgpt.ir/api/v1/code_interpreter/v2.rTiNTdEzgV9r-5R89Serwu8PuIX_V0BqwJizqyKGvRgvgm1r/d1d42471-550b-4bb5-9853-8adfd952a746/.eJwNzN0KgjAYANB32XUTtS23LoWICiJMpDv55uY0y5-5KRm9ez7AOV_kRmXQHk2hZ9L6msrDojNuME0YvyszO3Zzp0ee-fEwn-tl-FyOU6In_Q4M2qCiApvbrlHtWshAkpBEAabUF5gIQTFndIsZyFJyGkJEdqsp65fKe7DVSgQsYDS0WEDRuN57jl2Lfn8WYS_s:1xi7Ql:K2_FVil55FuVP4Yn3KcA5PTVpy_XLm_4lu8XTn4-5Sc/bazargan-backup.json) > /dev/null
 
       - uses: actions/setup-node@v4
         with:
@@ -59,5 +57,4 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-
 
