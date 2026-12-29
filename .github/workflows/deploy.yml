@@ -29,7 +29,9 @@ jobs:
           if [ -f App.tsx ]; then cp App.tsx "$SRC/src/App.tsx"; fi
           if [ -f brand.ts ]; then cp brand.ts "$SRC/src/lib/brand.ts"; fi
           if [ -f print.ts ]; then cp print.ts "$SRC/src/lib/print.ts"; fi
-          if [ -f icons.zip ]; then unzip -o -q icons.zip -d "$SRC/public"; fi
+          for f in icon-180.png icon-192.png icon-512.png icon-maskable-512.png; do
+            if [ -f "$f" ]; then cp "$f" "$SRC/public/$f"; fi
+          done
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
